@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ce5ajbnk3thgb"]
+
+[ext_resource type="Texture2D" uid="uid://m2xdh4alsgj0" path="res://545/personaje.png" id="1_dyh31"]
+[ext_resource type="Script" uid="uid://h3w1aobybbfg" path="res://Personaje/personaje.gd" id="1_imvb3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_imvb3"]
+radius = 36.0
+height = 120.0
+
+[node name="Personaje" type="CharacterBody2D"]
+script = ExtResource("1_imvb3")
+gravity = 560
+jump_speed = 280
+speed = 200
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_dyh31")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_imvb3")

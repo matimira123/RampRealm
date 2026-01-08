@@ -1,0 +1,587 @@
+[gd_scene load_steps=19 format=3 uid="uid://dxj5qcq0djcfj"]
+
+[ext_resource type="Texture2D" uid="uid://bxbi15p7i7tlx" path="res://545/tile.png" id="1_2mplu"]
+[ext_resource type="Texture2D" uid="uid://4y7rd0y30p5w" path="res://545/árbol.png" id="1_w8dfs"]
+[ext_resource type="Texture2D" uid="uid://qacsyxt2xdxx" path="res://545/bandera.png" id="2_1yndw"]
+[ext_resource type="Texture2D" uid="uid://uu8p5mph0bfe" path="res://545/árbolLargo.png" id="2_vp6ei"]
+[ext_resource type="Texture2D" uid="uid://deglqj80tx2w3" path="res://545/nubeA.png" id="3_jmbf2"]
+[ext_resource type="Texture2D" uid="uid://ci2q8k2fc86vi" path="res://545/nubeB.png" id="4_5ehqo"]
+[ext_resource type="PackedScene" uid="uid://dk86v838ihx0t" path="res://Obstaculos/puente.tscn" id="5_vp6ei"]
+[ext_resource type="PackedScene" uid="uid://ce5ajbnk3thgb" path="res://Personaje/personaje.tscn" id="7_oi7sr"]
+[ext_resource type="Script" uid="uid://qko20oeem1dn" path="res://Personaje/CameraFollow.gd" id="8_ro2ew"]
+[ext_resource type="PackedScene" uid="uid://rafoc5wr4d53" path="res://Obstaculos/platform.tscn" id="10_2mplu"]
+[ext_resource type="PackedScene" uid="uid://2bemccuu8vme" path="res://Obstaculos/top.tscn" id="11_1cgu8"]
+[ext_resource type="PackedScene" uid="uid://bn0vo23eae7ak" path="res://Enemigos/barril.tscn" id="11_s6o5r"]
+[ext_resource type="PackedScene" uid="uid://ds5a5w3khg6kq" path="res://Obstaculos/escalera.tscn" id="12_5snrs"]
+[ext_resource type="PackedScene" uid="uid://dikw8edfido00" path="res://Enemigos/boss.tscn" id="13_2yp8n"]
+[ext_resource type="PackedScene" uid="uid://dbu2adwrc2fvf" path="res://Obstaculos/bloque.tscn" id="14_csn8m"]
+[ext_resource type="PackedScene" uid="uid://dtiwwcg0jhtfa" path="res://ui/tiempo.tscn" id="16_1yndw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1yndw"]
+size = Vector2(124, 124)
+
+[sub_resource type="GDScript" id="GDScript_ro2ew"]
+script/source = "extends Node2D
+
+const SCENE_FINISH_FILE = \"res://ui/scena_finish.tscn\"
+const SCENA_VICTORY = \"res://ui/scena_victory.tscn\"
+
+signal player_life_updated()
+signal time_updated(second_left)
+
+@export var player_life = 2
+@export var time_second = 100
+
+func game_over():
+	get_tree().change_scene_to_file(SCENE_FINISH_FILE)
+	
+func game_victory():
+	get_tree().change_scene_to_file(SCENA_VICTORY)
+
+
+func _on_area_2d_body_entered(body):
+	game_victory()
+
+func _on_timer_timeout():
+	if time_second > 0:
+		time_second = time_second - 1
+	if time_second <= 0:
+		game_over()
+	time_updated.emit(time_second)
+
+func _on_personaje_player_hit():
+	print(\"Game controller se ha enterado de que el jugador sufrio daño\")
+	if player_life > 0:
+		player_life = player_life - 1
+		player_life_updated.emit(player_life)
+	else:
+		game_over()
+"
+
+[node name="Level2" type="Node2D"]
+position = Vector2(101, -1411)
+
+[node name="Tile" type="Sprite2D" parent="."]
+position = Vector2(1845.01, 951)
+scale = Vector2(144.641, 74.8438)
+texture = ExtResource("1_2mplu")
+
+[node name="Bandera" type="Sprite2D" parent="."]
+position = Vector2(5919, 2713)
+texture = ExtResource("2_1yndw")
+
+[node name="Area2D" type="Area2D" parent="Bandera"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bandera/Area2D"]
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_1yndw")
+
+[node name="Decoracion" type="Node2D" parent="."]
+
+[node name="Árbol" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-2801, 1924)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-2883, 1928)
+texture = ExtResource("2_vp6ei")
+
+[node name="Árbol2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-1192, 1892)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-1085, 1891)
+texture = ExtResource("2_vp6ei")
+
+[node name="Árbol3" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-745, 1886)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo3" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-827, 1890)
+texture = ExtResource("2_vp6ei")
+
+[node name="Árbol4" type="Sprite2D" parent="Decoracion"]
+position = Vector2(864, 1848)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo4" type="Sprite2D" parent="Decoracion"]
+position = Vector2(971, 1846)
+texture = ExtResource("2_vp6ei")
+
+[node name="Árbol5" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1359, 1844)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo5" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1277, 1848)
+texture = ExtResource("2_vp6ei")
+
+[node name="Árbol6" type="Sprite2D" parent="Decoracion"]
+position = Vector2(2968, 1806)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo6" type="Sprite2D" parent="Decoracion"]
+position = Vector2(3075, 1804)
+texture = ExtResource("2_vp6ei")
+
+[node name="Árbol7" type="Sprite2D" parent="Decoracion"]
+position = Vector2(3489, 1796)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo7" type="Sprite2D" parent="Decoracion"]
+position = Vector2(3407, 1800)
+texture = ExtResource("2_vp6ei")
+
+[node name="Árbol8" type="Sprite2D" parent="Decoracion"]
+position = Vector2(5098, 1758)
+texture = ExtResource("1_w8dfs")
+
+[node name="ÁrbolLargo8" type="Sprite2D" parent="Decoracion"]
+position = Vector2(5205, 1756)
+texture = ExtResource("2_vp6ei")
+
+[node name="NubeA" type="Sprite2D" parent="Decoracion"]
+position = Vector2(2452, 558)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB" type="Sprite2D" parent="Decoracion"]
+position = Vector2(2941, -79)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(2365, -881)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(372, -1673)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA3" type="Sprite2D" parent="Decoracion"]
+position = Vector2(393, 802)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB3" type="Sprite2D" parent="Decoracion"]
+position = Vector2(80, -680)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA4" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1648, 674)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB4" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1032, -974)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA5" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-648, 119)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB5" type="Sprite2D" parent="Decoracion"]
+position = Vector2(806, 2)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA6" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1529, -387)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB6" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-734, -1299)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA7" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-2793, 964)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB7" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-2141, 23)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA8" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-1407, 620)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB8" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-1406, -682)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA9" type="Sprite2D" parent="Decoracion"]
+position = Vector2(-2326, -1235)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB9" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1868, -1385)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA10" type="Sprite2D" parent="Decoracion"]
+position = Vector2(3784, 544)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB10" type="Sprite2D" parent="Decoracion"]
+position = Vector2(3232, -1017)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA11" type="Sprite2D" parent="Decoracion"]
+position = Vector2(4109, -303)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB11" type="Sprite2D" parent="Decoracion"]
+position = Vector2(2236, -1948)
+texture = ExtResource("4_5ehqo")
+
+[node name="NubeA12" type="Sprite2D" parent="Decoracion"]
+position = Vector2(4899, 501)
+texture = ExtResource("3_jmbf2")
+
+[node name="NubeB12" type="Sprite2D" parent="Decoracion"]
+position = Vector2(4163, -1298)
+texture = ExtResource("4_5ehqo")
+
+[node name="Label" type="Label" parent="Decoracion"]
+offset_left = 5579.0
+offset_top = -265.0
+offset_right = 5811.0
+offset_bottom = -154.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "La meta?
+
+Cae y encuentrala"
+
+[node name="Label2" type="Label" parent="Decoracion"]
+offset_left = 1004.0
+offset_top = 1666.0
+offset_right = 1485.0
+offset_bottom = 1739.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "           Escoje
+derecha o izquierda"
+
+[node name="suelos" type="Node2D" parent="."]
+
+[node name="Top3" parent="suelos" instance=ExtResource("11_1cgu8")]
+position = Vector2(1391, 2013)
+rotation = -0.0116029
+
+[node name="Puente" parent="suelos" instance=ExtResource("5_vp6ei")]
+position = Vector2(90.9999, 2148)
+rotation = -0.019079
+
+[node name="Puente2" parent="suelos" instance=ExtResource("5_vp6ei")]
+position = Vector2(-1961, 2193)
+rotation = -0.019079
+
+[node name="Puente3" parent="suelos" instance=ExtResource("5_vp6ei")]
+position = Vector2(2193, 2107)
+rotation = -0.019079
+
+[node name="Puente4" parent="suelos" instance=ExtResource("5_vp6ei")]
+position = Vector2(4295, 2058)
+rotation = -0.019079
+
+[node name="platform" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(4142, 1817)
+rotation = 0.0618054
+scale = Vector2(1, 1)
+
+[node name="platform2" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(3041, 1738)
+rotation = 0.0569978
+
+[node name="platform3" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(1912, 1662)
+rotation = 0.0569978
+
+[node name="platform4" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(111, 1676)
+rotation = -0.0634859
+scale = Vector2(1, 1)
+
+[node name="platform5" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(-989, 1787)
+rotation = -0.0911447
+
+[node name="platform7" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(803, 1101)
+rotation = -0.0199493
+
+[node name="Top" parent="suelos" instance=ExtResource("11_1cgu8")]
+position = Vector2(1090, 1615)
+
+[node name="Escalera" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(827, 1520)
+
+[node name="Escalera3" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(827, 1376)
+
+[node name="Escalera4" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(827, 1232)
+
+[node name="bloque" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(-1438, 2000)
+
+[node name="Escalera2" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(-1431, 1927)
+
+[node name="platform8" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(-256, 915)
+
+[node name="Escalera5" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(356, 1029)
+
+[node name="bloque2" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(27, 864)
+
+[node name="bloque3" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(-665, 864)
+
+[node name="Escalera6" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(-659, 792)
+
+[node name="platform9" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(-110, 680)
+
+[node name="bloque4" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(383, 629)
+
+[node name="bloque5" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(262, 629)
+
+[node name="bloque6" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(383, 579)
+
+[node name="platform10" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(944, 580)
+
+[node name="Top2" parent="suelos" instance=ExtResource("11_1cgu8")]
+position = Vector2(1267, 1016)
+rotation = -0.489869
+scale = Vector2(0.346015, 0.977473)
+
+[node name="bloque7" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1378, 908)
+
+[node name="bloque8" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1495, 908)
+
+[node name="bloque9" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1615, 907)
+
+[node name="bloque10" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(249, 1375)
+
+[node name="bloque11" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(366, 1375)
+
+[node name="bloque12" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(486, 1374)
+
+[node name="bloque13" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1119, 1365)
+
+[node name="bloque14" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1236, 1365)
+
+[node name="bloque15" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1356, 1364)
+
+[node name="bloque16" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1200, 529)
+
+[node name="bloque17" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1318, 529)
+
+[node name="bloque18" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1437, 530)
+
+[node name="bloque19" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1081, 529)
+
+[node name="bloque20" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(962, 529)
+
+[node name="bloque21" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1081, 479)
+
+[node name="bloque22" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1201, 478)
+
+[node name="bloque23" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1318, 478)
+
+[node name="bloque24" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1436, 479)
+
+[node name="bloque25" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1197, 428)
+
+[node name="bloque26" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1317, 428)
+
+[node name="bloque27" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1433, 428)
+
+[node name="bloque28" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1315, 376)
+
+[node name="bloque29" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1432, 377)
+
+[node name="bloque30" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(1430, 326)
+
+[node name="platform11" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(1993, 327)
+
+[node name="platform12" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(2950, 129)
+
+[node name="Escalera7" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(2505, 253)
+
+[node name="platform13" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(3898, -69)
+
+[node name="Escalera8" parent="suelos" instance=ExtResource("12_5snrs")]
+position = Vector2(3458, 55)
+
+[node name="bloque31" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(3626, -119)
+
+[node name="bloque32" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(3746, -121)
+
+[node name="bloque33" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(3864, -121)
+
+[node name="bloque34" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(3747, -171)
+
+[node name="platform14" parent="suelos" instance=ExtResource("10_2mplu")]
+position = Vector2(4954, -69)
+
+[node name="Top5" parent="suelos" instance=ExtResource("11_1cgu8")]
+position = Vector2(5789, 2825)
+
+[node name="bloque35" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4303, -119)
+
+[node name="bloque36" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4420, -119)
+
+[node name="bloque37" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4420, -169)
+
+[node name="bloque38" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4539, -119)
+
+[node name="bloque39" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4538, -168)
+
+[node name="bloque40" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4539, -217)
+
+[node name="bloque41" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4657, -119)
+
+[node name="bloque42" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4657, -169)
+
+[node name="bloque43" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4656, -218)
+
+[node name="bloque44" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4775, -120)
+
+[node name="bloque45" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4894, -120)
+
+[node name="bloque46" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4774, -170)
+
+[node name="bloque47" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4775, -221)
+
+[node name="bloque49" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4892, -170)
+
+[node name="bloque51" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(5012, -120)
+
+[node name="bloque53" parent="suelos" instance=ExtResource("14_csn8m")]
+position = Vector2(4656, -267)
+
+[node name="Enemigos" type="Node2D" parent="."]
+
+[node name="Boss" parent="Enemigos" instance=ExtResource("13_2yp8n")]
+position = Vector2(1378, 1255)
+
+[node name="Boss2" parent="Enemigos" instance=ExtResource("13_2yp8n")]
+position = Vector2(234, 1270)
+rotation = 3.14159
+scale = Vector2(1, -1)
+
+[node name="Boss3" parent="Enemigos" instance=ExtResource("13_2yp8n")]
+position = Vector2(1362, 804)
+rotation = -3.14159
+scale = Vector2(1, -1)
+
+[node name="Barril" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(1983, 1864)
+
+[node name="Barril2" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(2445, 1859)
+
+[node name="Barril3" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(15, 1423)
+
+[node name="Barril4" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(-560, 1524)
+
+[node name="Barril5" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(2030, 1420)
+
+[node name="Barril6" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(1697, 1465)
+
+[node name="Barril7" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(2815, 1302)
+
+[node name="Barril8" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(3466, 1516)
+
+[node name="Barril9" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(3925, 1487)
+
+[node name="Barril10" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(4428, 1590)
+
+[node name="Barril13" parent="Enemigos" instance=ExtResource("11_s6o5r")]
+position = Vector2(-1144, 1553)
+
+[node name="GameController" type="Node2D" parent="."]
+script = SubResource("GDScript_ro2ew")
+
+[node name="Timer" type="Timer" parent="GameController"]
+autostart = true
+
+[node name="Personaje" parent="." instance=ExtResource("7_oi7sr")]
+position = Vector2(1128, 1907)
+
+[node name="Camera2D" type="Camera2D" parent="Personaje"]
+rotation = -3.14159
+scale = Vector2(1, -1)
+zoom = Vector2(2, 1.5)
+limit_top = -2100
+limit_bottom = 1400
+position_smoothing_enabled = true
+script = ExtResource("8_ro2ew")
+
+[node name="Tiempo" parent="." instance=ExtResource("16_1yndw")]
+
+[connection signal="body_entered" from="Bandera/Area2D" to="GameController" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bandera/Area2D" to="Personaje" method="_on_area_2d_body_entered"]
+[connection signal="time_updated" from="GameController" to="Tiempo" method="_on_game_controller_time_updated"]
+[connection signal="timeout" from="GameController/Timer" to="GameController" method="_on_timer_timeout"]

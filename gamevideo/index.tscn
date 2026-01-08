@@ -1,0 +1,137 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3g1d0dlcwory"]
+
+[ext_resource type="Texture2D" uid="uid://bxbi15p7i7tlx" path="res://545/tile.png" id="1_d1yoc"]
+[ext_resource type="Texture2D" uid="uid://deglqj80tx2w3" path="res://545/nubeA.png" id="2_2fy20"]
+[ext_resource type="Texture2D" uid="uid://ci2q8k2fc86vi" path="res://545/nubeB.png" id="3_mvkpm"]
+[ext_resource type="Texture2D" uid="uid://ddfkbtw4rcjgj" path="res://545/top.PNG" id="4_6cdi6"]
+[ext_resource type="Texture2D" uid="uid://4y7rd0y30p5w" path="res://545/árbol.png" id="5_dfxun"]
+[ext_resource type="Texture2D" uid="uid://uu8p5mph0bfe" path="res://545/árbolLargo.png" id="6_n7lv4"]
+
+[sub_resource type="GDScript" id="GDScript_mvkpm"]
+script/source = "extends CanvasLayer
+
+func _on_button_button_down():
+	get_tree().change_scene_to_file(\"res://niveles.tscn\")
+"
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = SubResource("GDScript_mvkpm")
+
+[node name="Tile" type="Sprite2D" parent="."]
+position = Vector2(900, 408)
+scale = Vector2(15.1172, 8.97266)
+texture = ExtResource("1_d1yoc")
+
+[node name="NubeA" type="Sprite2D" parent="."]
+position = Vector2(199, 96)
+texture = ExtResource("2_2fy20")
+
+[node name="NubeB" type="Sprite2D" parent="."]
+position = Vector2(661, 100)
+texture = ExtResource("3_mvkpm")
+
+[node name="NubeA2" type="Sprite2D" parent="."]
+position = Vector2(1446, 257)
+texture = ExtResource("2_2fy20")
+
+[node name="NubeB2" type="Sprite2D" parent="."]
+position = Vector2(1190, 68)
+texture = ExtResource("3_mvkpm")
+
+[node name="NubeA3" type="Sprite2D" parent="."]
+position = Vector2(489, 255)
+texture = ExtResource("2_2fy20")
+
+[node name="NubeB3" type="Sprite2D" parent="."]
+position = Vector2(154, 294)
+texture = ExtResource("3_mvkpm")
+
+[node name="NubeA4" type="Sprite2D" parent="."]
+position = Vector2(1611, 69)
+texture = ExtResource("2_2fy20")
+
+[node name="NubeB4" type="Sprite2D" parent="."]
+position = Vector2(967, 213)
+texture = ExtResource("3_mvkpm")
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(960, 838)
+scale = Vector2(1, 0.997355)
+texture = ExtResource("4_6cdi6")
+
+[node name="Árbol" type="Sprite2D" parent="."]
+position = Vector2(236, 652)
+texture = ExtResource("5_dfxun")
+
+[node name="ÁrbolLargo" type="Sprite2D" parent="."]
+position = Vector2(323, 649)
+texture = ExtResource("6_n7lv4")
+
+[node name="Árbol2" type="Sprite2D" parent="."]
+position = Vector2(1464, 653)
+texture = ExtResource("5_dfxun")
+
+[node name="ÁrbolLargo2" type="Sprite2D" parent="."]
+position = Vector2(1391, 653)
+texture = ExtResource("6_n7lv4")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -46.0
+offset_right = 17.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="TextureRect"]
+layout_mode = 2
+offset_left = -523.0
+offset_top = -413.0
+offset_right = 643.0
+offset_bottom = -140.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "RampRealm"
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -624.0
+offset_top = -110.0
+offset_right = 672.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="."]
+offset_left = 742.5
+offset_top = 377.5
+offset_right = 1057.5
+offset_bottom = 522.5
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.28843, 0.576861, 0.707027, 1)
+theme_override_colors/font_focus_color = Color(0.290196, 0.576471, 0.705882, 1)
+theme_override_colors/font_pressed_color = Color(0.290196, 0.576471, 0.705882, 1)
+theme_override_font_sizes/font_size = 100
+button_mask = 0
+text = "JUGAR"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 799.0
+offset_top = 324.0
+offset_right = 1015.0
+offset_bottom = 379.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "clic + space"
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

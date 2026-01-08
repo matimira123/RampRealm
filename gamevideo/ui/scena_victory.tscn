@@ -1,0 +1,95 @@
+[gd_scene load_steps=9 format=3 uid="uid://dokc46p4y7gkp"]
+
+[ext_resource type="Texture2D" uid="uid://bxbi15p7i7tlx" path="res://545/tile.png" id="1_8ofuf"]
+[ext_resource type="Script" uid="uid://duqqqchgkelcc" path="res://ui/scena_victory.gd" id="1_cfkq1"]
+[ext_resource type="Texture2D" uid="uid://deglqj80tx2w3" path="res://545/nubeA.png" id="2_cfkq1"]
+[ext_resource type="Texture2D" uid="uid://ci2q8k2fc86vi" path="res://545/nubeB.png" id="3_fseuc"]
+[ext_resource type="Texture2D" uid="uid://ddfkbtw4rcjgj" path="res://545/top.PNG" id="4_jfkpb"]
+[ext_resource type="Texture2D" uid="uid://4y7rd0y30p5w" path="res://545/árbol.png" id="5_d5a4q"]
+[ext_resource type="Texture2D" uid="uid://uu8p5mph0bfe" path="res://545/árbolLargo.png" id="6_6t4nq"]
+[ext_resource type="Script" uid="uid://b87p8wwxgmq87" path="res://ui/buttonvictory.gd" id="8_fseuc"]
+
+[node name="scena_victory" type="CanvasLayer"]
+script = ExtResource("1_cfkq1")
+
+[node name="Tile" type="Sprite2D" parent="."]
+position = Vector2(900, 408)
+scale = Vector2(15.1172, 8.97266)
+texture = ExtResource("1_8ofuf")
+
+[node name="NubeA" type="Sprite2D" parent="."]
+position = Vector2(238, -9)
+texture = ExtResource("2_cfkq1")
+
+[node name="NubeB" type="Sprite2D" parent="."]
+position = Vector2(676, 53)
+texture = ExtResource("3_fseuc")
+
+[node name="NubeA2" type="Sprite2D" parent="."]
+position = Vector2(1435, 201)
+texture = ExtResource("2_cfkq1")
+
+[node name="NubeB2" type="Sprite2D" parent="."]
+position = Vector2(1194, 34)
+texture = ExtResource("3_fseuc")
+
+[node name="NubeA3" type="Sprite2D" parent="."]
+position = Vector2(498, 223)
+texture = ExtResource("2_cfkq1")
+
+[node name="NubeB3" type="Sprite2D" parent="."]
+position = Vector2(167, 176)
+texture = ExtResource("3_fseuc")
+
+[node name="NubeA4" type="Sprite2D" parent="."]
+position = Vector2(1602, 39)
+texture = ExtResource("2_cfkq1")
+
+[node name="NubeB4" type="Sprite2D" parent="."]
+position = Vector2(967, 213)
+texture = ExtResource("3_fseuc")
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(960, 838)
+texture = ExtResource("4_jfkpb")
+
+[node name="Árbol" type="Sprite2D" parent="."]
+position = Vector2(236, 652)
+texture = ExtResource("5_d5a4q")
+
+[node name="ÁrbolLargo" type="Sprite2D" parent="."]
+position = Vector2(318, 650)
+texture = ExtResource("6_6t4nq")
+
+[node name="Árbol2" type="Sprite2D" parent="."]
+position = Vector2(1464, 653)
+texture = ExtResource("5_d5a4q")
+
+[node name="ÁrbolLargo2" type="Sprite2D" parent="."]
+position = Vector2(1391, 653)
+texture = ExtResource("6_6t4nq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.470556
+anchor_top = 0.477778
+anchor_right = 0.529444
+anchor_bottom = 0.522222
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "HAZ GANADO"
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "SIGUIENTE NIVEL"
+script = ExtResource("8_fseuc")
+
+[connection signal="button_down" from="VBoxContainer/Button" to="VBoxContainer/Button" method="_on_button_down"]

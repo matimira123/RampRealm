@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://catny2t8dnpgk"]
+
+[ext_resource type="Script" uid="uid://dn1c67qxpl8g6" path="res://ui/interfaz.gd" id="1_q8c6p"]
+[ext_resource type="Texture2D" uid="uid://21m0iud3yl8o" path="res://545/tile_heart.png" id="2_q8c6p"]
+
+[node name="Interfaz" type="CanvasLayer"]
+script = ExtResource("1_q8c6p")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -272.0
+offset_top = 50.0
+offset_right = 120.0
+offset_bottom = 179.0
+grow_horizontal = 0
+scale = Vector2(0.714495, 1.0469)
+
+[node name="Corazon1" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_q8c6p")
+
+[node name="Corazon2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_q8c6p")
+
+[node name="Corazon3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_q8c6p")

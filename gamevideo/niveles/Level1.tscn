@@ -1,0 +1,154 @@
+[gd_scene load_steps=18 format=3 uid="uid://dwu3lrwqnuntw"]
+
+[ext_resource type="Texture2D" uid="uid://bxbi15p7i7tlx" path="res://545/tile.png" id="1_jekvc"]
+[ext_resource type="Texture2D" uid="uid://qacsyxt2xdxx" path="res://545/bandera.png" id="2_gsn7w"]
+[ext_resource type="Texture2D" uid="uid://4y7rd0y30p5w" path="res://545/árbol.png" id="3_iojj7"]
+[ext_resource type="Texture2D" uid="uid://uu8p5mph0bfe" path="res://545/árbolLargo.png" id="4_yq05l"]
+[ext_resource type="Texture2D" uid="uid://deglqj80tx2w3" path="res://545/nubeA.png" id="5_bdwdy"]
+[ext_resource type="Texture2D" uid="uid://ci2q8k2fc86vi" path="res://545/nubeB.png" id="6_cliuq"]
+[ext_resource type="PackedScene" uid="uid://rafoc5wr4d53" path="res://Obstaculos/platform.tscn" id="7_w7adn"]
+[ext_resource type="PackedScene" uid="uid://dk86v838ihx0t" path="res://Obstaculos/puente.tscn" id="8_564vi"]
+[ext_resource type="PackedScene" uid="uid://2bemccuu8vme" path="res://Obstaculos/top.tscn" id="9_laxgy"]
+[ext_resource type="PackedScene" uid="uid://dikw8edfido00" path="res://Enemigos/boss.tscn" id="10_ipnne"]
+[ext_resource type="PackedScene" uid="uid://ce5ajbnk3thgb" path="res://Personaje/personaje.tscn" id="11_m8y7l"]
+[ext_resource type="Script" uid="uid://qko20oeem1dn" path="res://Personaje/CameraFollow.gd" id="12_bo1h4"]
+[ext_resource type="PackedScene" uid="uid://catny2t8dnpgk" path="res://ui/interfaz.tscn" id="13_14512"]
+[ext_resource type="Script" uid="uid://2jwaf8cry4cw" path="res://niveles/game_controller.gd" id="14_0f7ga"]
+[ext_resource type="PackedScene" uid="uid://bn0vo23eae7ak" path="res://Enemigos/barril.tscn" id="15_5gp5m"]
+[ext_resource type="PackedScene" uid="uid://dtiwwcg0jhtfa" path="res://ui/tiempo.tscn" id="16_gsn7w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6u53"]
+size = Vector2(122.985, 124.35)
+
+[node name="Level1" type="Node2D"]
+
+[node name="Tile" type="Sprite2D" parent="."]
+position = Vector2(950, 209)
+scale = Vector2(28.5156, 19.3281)
+texture = ExtResource("1_jekvc")
+
+[node name="Bandera" type="Sprite2D" parent="."]
+position = Vector2(570, -49)
+rotation = 0.10514
+texture = ExtResource("2_gsn7w")
+
+[node name="Area2D" type="Area2D" parent="Bandera"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bandera/Area2D"]
+position = Vector2(-2.74829, -3.44565)
+shape = SubResource("RectangleShape2D_d6u53")
+
+[node name="Decoracion" type="Node2D" parent="."]
+
+[node name="Árbol" type="Sprite2D" parent="Decoracion"]
+position = Vector2(171, 770)
+texture = ExtResource("3_iojj7")
+
+[node name="ÁrbolLargo" type="Sprite2D" parent="Decoracion"]
+position = Vector2(89, 774)
+texture = ExtResource("4_yq05l")
+
+[node name="Árbol2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1540, 685)
+texture = ExtResource("3_iojj7")
+
+[node name="ÁrbolLargo2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1622, 679)
+texture = ExtResource("4_yq05l")
+
+[node name="NubeA" type="Sprite2D" parent="Decoracion"]
+position = Vector2(403, -299)
+texture = ExtResource("5_bdwdy")
+
+[node name="NubeB" type="Sprite2D" parent="Decoracion"]
+position = Vector2(686, -492)
+texture = ExtResource("6_cliuq")
+
+[node name="NubeA2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1128, -264)
+texture = ExtResource("5_bdwdy")
+
+[node name="NubeB2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1508, -482)
+texture = ExtResource("6_cliuq")
+
+[node name="Suelos" type="Node2D" parent="."]
+
+[node name="platform4" parent="Suelos" instance=ExtResource("7_w7adn")]
+position = Vector2(1246, 198)
+rotation = -0.0957362
+
+[node name="platform" parent="Suelos" instance=ExtResource("7_w7adn")]
+position = Vector2(574, 657)
+rotation = 0.142567
+
+[node name="Puente" parent="Suelos" instance=ExtResource("8_564vi")]
+position = Vector2(931, 1005)
+rotation = -0.0600268
+
+[node name="platform2" parent="Suelos" instance=ExtResource("7_w7adn")]
+position = Vector2(1204, 497)
+rotation = -0.151922
+
+[node name="platform3" parent="Suelos" instance=ExtResource("7_w7adn")]
+position = Vector2(586, 333)
+rotation = 0.134564
+
+[node name="Top" parent="Suelos" instance=ExtResource("9_laxgy")]
+position = Vector2(67, 36)
+
+[node name="Top2" parent="Suelos" instance=ExtResource("9_laxgy")]
+position = Vector2(756, 78)
+rotation = 0.10186
+
+[node name="Enemigos" type="Node2D" parent="."]
+
+[node name="Boss" parent="Enemigos" instance=ExtResource("10_ipnne")]
+position = Vector2(308, -79)
+
+[node name="Barril5" parent="Enemigos" instance=ExtResource("15_5gp5m")]
+position = Vector2(993, 650)
+
+[node name="Barril4" parent="Enemigos" instance=ExtResource("15_5gp5m")]
+position = Vector2(1160, 122)
+
+[node name="Barril3" parent="Enemigos" instance=ExtResource("15_5gp5m")]
+position = Vector2(1403, 373)
+
+[node name="Barril" parent="Enemigos" instance=ExtResource("15_5gp5m")]
+position = Vector2(366, 210)
+
+[node name="Barril2" parent="Enemigos" instance=ExtResource("15_5gp5m")]
+position = Vector2(435, 555)
+
+[node name="interfaz" parent="." instance=ExtResource("13_14512")]
+
+[node name="GameController" type="Node2D" parent="."]
+script = ExtResource("14_0f7ga")
+
+[node name="Timer" type="Timer" parent="GameController"]
+autostart = true
+
+[node name="Personaje" parent="." instance=ExtResource("11_m8y7l")]
+position = Vector2(375, 815)
+collision_layer = 2
+collision_mask = 5
+jump_speed = 400
+
+[node name="Camera2D" type="Camera2D" parent="Personaje"]
+zoom = Vector2(2, 1.5)
+limit_top = -1025
+limit_bottom = 1400
+position_smoothing_enabled = true
+script = ExtResource("12_bo1h4")
+
+[node name="Tiempo" parent="." instance=ExtResource("16_gsn7w")]
+
+[connection signal="body_entered" from="Bandera/Area2D" to="GameController" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Bandera/Area2D" to="Personaje" method="_on_area_2d_body_entered"]
+[connection signal="player_life_updated" from="GameController" to="interfaz" method="_on_game_controller_player_life_updated"]
+[connection signal="time_updated" from="GameController" to="Tiempo" method="_on_game_controller_time_updated"]
+[connection signal="timeout" from="GameController/Timer" to="GameController" method="_on_timer_timeout"]
+[connection signal="player_hit" from="Personaje" to="GameController" method="_on_personaje_player_hit"]

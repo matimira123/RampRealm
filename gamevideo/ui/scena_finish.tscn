@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3 uid="uid://dnk7stanh80x5"]
+
+[ext_resource type="Script" uid="uid://cc7qdaxwgcm0o" path="res://ui/scena_finish.gd" id="1_jcpi4"]
+[ext_resource type="Texture2D" uid="uid://bxbi15p7i7tlx" path="res://545/tile.png" id="2_y0k8f"]
+[ext_resource type="Texture2D" uid="uid://deglqj80tx2w3" path="res://545/nubeA.png" id="3_ij3mb"]
+[ext_resource type="Texture2D" uid="uid://ci2q8k2fc86vi" path="res://545/nubeB.png" id="4_kj1wx"]
+[ext_resource type="Texture2D" uid="uid://ddfkbtw4rcjgj" path="res://545/top.PNG" id="5_8438y"]
+[ext_resource type="Texture2D" uid="uid://4y7rd0y30p5w" path="res://545/árbol.png" id="6_yn8ge"]
+[ext_resource type="Texture2D" uid="uid://uu8p5mph0bfe" path="res://545/árbolLargo.png" id="7_ghpol"]
+
+[node name="ScenaFinish" type="CanvasLayer"]
+script = ExtResource("1_jcpi4")
+
+[node name="Tile" type="Sprite2D" parent="."]
+position = Vector2(900, 408)
+scale = Vector2(15.1172, 8.97266)
+texture = ExtResource("2_y0k8f")
+
+[node name="NubeA" type="Sprite2D" parent="."]
+position = Vector2(212, 109)
+texture = ExtResource("3_ij3mb")
+
+[node name="NubeB" type="Sprite2D" parent="."]
+position = Vector2(678, 96)
+texture = ExtResource("4_kj1wx")
+
+[node name="NubeA2" type="Sprite2D" parent="."]
+position = Vector2(1431, 244)
+texture = ExtResource("3_ij3mb")
+
+[node name="NubeB2" type="Sprite2D" parent="."]
+position = Vector2(1190, 77)
+texture = ExtResource("4_kj1wx")
+
+[node name="NubeA3" type="Sprite2D" parent="."]
+position = Vector2(494, 259)
+texture = ExtResource("3_ij3mb")
+
+[node name="NubeB3" type="Sprite2D" parent="."]
+position = Vector2(156, 322)
+texture = ExtResource("4_kj1wx")
+
+[node name="NubeA4" type="Sprite2D" parent="."]
+position = Vector2(1606, 97)
+texture = ExtResource("3_ij3mb")
+
+[node name="NubeB4" type="Sprite2D" parent="."]
+position = Vector2(961, 243)
+texture = ExtResource("4_kj1wx")
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(960, 838)
+texture = ExtResource("5_8438y")
+
+[node name="Árbol" type="Sprite2D" parent="."]
+position = Vector2(236, 652)
+texture = ExtResource("6_yn8ge")
+
+[node name="ÁrbolLargo" type="Sprite2D" parent="."]
+position = Vector2(318, 650)
+texture = ExtResource("7_ghpol")
+
+[node name="Árbol2" type="Sprite2D" parent="."]
+position = Vector2(1464, 653)
+texture = ExtResource("6_yn8ge")
+
+[node name="ÁrbolLargo2" type="Sprite2D" parent="."]
+position = Vector2(1391, 653)
+texture = ExtResource("7_ghpol")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.5
+offset_top = -29.0
+offset_right = 68.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "GAME OVER"
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "VOLVER A JUGAR"
+
+[connection signal="button_down" from="VBoxContainer/Button" to="." method="_on_button_button_down"]

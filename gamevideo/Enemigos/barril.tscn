@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bn0vo23eae7ak"]
+
+[ext_resource type="Texture2D" uid="uid://yp3mm176k27" path="res://545/barril.png" id="1_jpdo6"]
+[ext_resource type="Script" uid="uid://d3eomgbvatr0c" path="res://Enemigos/barril.gd" id="1_mjvi1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mjvi1"]
+radius = 59.0339
+
+[node name="Barril" type="RigidBody2D"]
+collision_layer = 4
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_mjvi1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.500219, 0.518803)
+texture = ExtResource("1_jpdo6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.500776, 0.518349)
+shape = SubResource("CircleShape2D_mjvi1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

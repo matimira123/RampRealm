@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://2bemccuu8vme"]
+
+[ext_resource type="Texture2D" uid="uid://ddfkbtw4rcjgj" path="res://545/top.PNG" id="1_b4hnl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cnn7j"]
+size = Vector2(700, 12)
+
+[node name="Top" type="StaticBody2D"]
+position = Vector2(58, 36)
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(-26, -16)
+scale = Vector2(0.493584, 0.493701)
+texture = ExtResource("1_b4hnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-58, -42)
+shape = SubResource("RectangleShape2D_cnn7j")
+one_way_collision = true

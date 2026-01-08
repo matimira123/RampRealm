@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dk86v838ihx0t"]
+
+[ext_resource type="Texture2D" uid="uid://01jebuadt26l" path="res://545/puente.PNG" id="1_ocja4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3652p"]
+size = Vector2(1954, 170)
+
+[node name="Puente" type="StaticBody2D"]
+
+[node name="Puente" type="Sprite2D" parent="."]
+texture = ExtResource("1_ocja4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-11, -75)
+shape = SubResource("RectangleShape2D_3652p")
+one_way_collision = true
